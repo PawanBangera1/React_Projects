@@ -1,0 +1,26 @@
+import axios from "axios";
+
+const axiosClient = axios.create({
+  baseURL: "https://stageprojectq.drongoai.com/api/v1/",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+axiosClient.interceptors.request.use(async (config) => {
+ const token = localStorage.getItem("token");
+ if (token) {
+   config.headers["Authorization"] = `Bearer ${token}`;
+ } return config;
+});
+
+axiosClient.interceptors.response.use((response) => {
+  if (response && response.data) {
+    return response.data;
+  }
+    return response;
+}, (error) => {
+  throw error;
+});
+
+export default axiosClient;
