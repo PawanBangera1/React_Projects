@@ -1,10 +1,13 @@
 import React from "react";
 import axiosClient from "../axios/axioxClint";
 import * as endpoint from "/src/axios/endpoint.config.js";
+import  useStore  from "../store/userStore";
 
 const DashBoard = () => {
   const [files, setFiles] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
+  const user = useStore((state) => state.user);
+  console.log("User in DashBoard:", user);
 
   const handleClick = async (e) => {
     e?.preventDefault?.();
@@ -35,6 +38,7 @@ const DashBoard = () => {
       <button onClick={handleClick} disabled={loading}>
         {loading ? "Loading..." : "Fetch Files"}
       </button>
+      <div>{user ? `Logged in as: ${user.email}` : "Not logged in"}</div>
 
       <ul>
         {files.map((item, index) => {

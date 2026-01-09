@@ -2,10 +2,12 @@ import React from 'react'
 import axios from 'axios'
 import axiosClient from '../axios/axioxClint';
 import * as endpoint from '/src/axios/endpoint.config.js';
+import userStore from '../store/userStore';
 
 const Login = () => {
     const [email, setEmail] = React.useState('superadmin@gmail.com')
     const [password, setPassword] = React.useState('1234')
+    const setUser = userStore((state) => state.setUser);
         const handleSubmit = async (e) => {
         e.preventDefault();
                     try {
@@ -13,11 +15,14 @@ const Login = () => {
                 email,
                 password
             });
-            setTimeout(() => {
-                React.toast('Login successful:', response.data);
-            }, 100);
-            const token = response.Data.token;
-            localStorage.setItem('token', token)
+            const respData = response.data;
+            const token = respData?.token;
+            const userData = respData?.user;
+            setUser(userData);
+            console.log('User data set in store:', userData);
+            if (token) {
+              localStorage.setItem('token', token);
+            }
         } catch (error) {
             console.error('Login failed:', error);
         } };
